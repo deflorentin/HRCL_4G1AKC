@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// A Ham Radio operator account
+model User {
+  id        String   @id @default(cuid())
+  callsign  String   @unique   // e.g. W1AW — their unique radio identifier
+  name      String
+  password  String             // stored as a bcrypt hash, never plain text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  contacts  Contact[]          // one user can log many contacts
+
+  @@index([callsign])
+}
+
+// A single logged radio contact (called a "QSO" in ham radio)
+model Contact {
+  id          String   @id @default(cuid())
+  name        String                        // name of the person contacted
+  callsign    String                        // their callsign e.g. VK2XYZ
+  gridLocator String                        // Maidenhead grid square e.g. FN31
+  country     String                        // country of the contact
+  signal      String                        // RST signal report e.g. 59, 599
+  notes       String?                       // optional free-text notes
+  loggedAt    DateTime @default(now())      // auto UTC timestamp
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([callsign])
+  @@index([country])
+  @@index([loggedAt])
+}

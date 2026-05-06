@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Military green color palette.
+  We define these as CSS variables so they're easy to tweak.
+  The "mil-" prefix avoids conflicts with Tailwind's built-in colors.
+*/
+:root {
+  --mil-50:  #f2f5ee;
+  --mil-100: #dde5d4;
+  --mil-200: #b8c9a6;
+  --mil-300: #8faa78;
+  --mil-400: #6b8c52;
+  --mil-500: #4a6b30;   /* primary green */
+  --mil-600: #3a5424;
+  --mil-700: #2c4019;
+  --mil-800: #1e2e10;
+  --mil-900: #131d0a;
+  --mil-950: #0b1106;   /* near-black background */
+
+  --accent:  #8faa78;   /* light green for highlights */
+  --danger:  #c0392b;
+  --warning: #d4a017;
+}
+
+/* Scrollbar styling to match the theme */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--mil-900); }
+::-webkit-scrollbar-thumb { background: var(--mil-600); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--mil-500); }
+
+/* Monospace text for callsigns and grid locators */
+.mono { font-family: 'Courier New', Courier, monospace; }
